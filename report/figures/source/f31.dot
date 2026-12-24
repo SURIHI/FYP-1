@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; nodesep=0.3; ranksep=0.35; dpi=300;
+ node [shape=box style="rounded,filled" fillcolor="#D9E2F3" color="#2F5496" fontname="DejaVu Sans" fontsize=11 width=1.6 height=0.9];
+ edge [color="#2F5496" penwidth=1.4 fontname="DejaVu Sans" fontsize=9];
+ p1 [label="Phase 1\nProblem Identification\nand Planning\n\nDSR 1–2:\nproblem and objectives"];
+ p2 [label="Phase 2\nRequirements\nand Design\n\nDSR 3:\ndesign"];
+ p3 [label="Phase 3\nIterative\nDevelopment\nVersions 1–3\n\nDSR 3–4: development\nand demonstration" fillcolor="#FFF2CC" color="#BF9000"];
+ p4 [label="Phase 4\nEvaluation\n\nDSR 5:\nevaluation"];
+ p5 [label="Phase 5\nDocumentation and\nCommunication\n\nDSR 6:\ncommunication"];
+ p1->p2->p3->p4->p5;
+ p3->p3 [label="build → test → refine" color="#BF9000" fontcolor="#7F6000"];
+ p4->p3 [label="feedback" style=dashed constraint=false];
+}

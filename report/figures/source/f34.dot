@@ -1,0 +1,25 @@
+digraph G { rankdir=TB; dpi=300; compound=true; nodesep=0.25; ranksep=0.5; newrank=true;
+ node [shape=box style="rounded,filled" fillcolor=white color="#2F5496" fontname="DejaVu Sans" fontsize=10];
+ edge [color="#2F5496" penwidth=1.2 fontname="DejaVu Sans" fontsize=9];
+ subgraph cluster_p { label="Presentation layer"; style="rounded,filled"; fillcolor="#F2F2F2"; color="#7F7F7F"; fontname="DejaVu Sans"; fontsize=10;
+   user [label="User / Administrator — web browser (HTML, CSS, JavaScript)" width=5]; }
+ subgraph cluster_srv { label="Server (trust boundary)"; labeljust=r; style="dashed"; color="#C00000"; fontcolor="#C00000"; fontname="DejaVu Sans"; fontsize=10;
+  subgraph cluster_a { label="Application layer: FastAPI back-end"; style="rounded,filled"; fillcolor="#D9E2F3"; color="#2F5496"; fontcolor=black;
+    auth [label="Authentication and\nsession management"]; acl [label="Role-based\naccess control"]; upl [label="Upload\nvalidation"]; rate [label="Rate\nlimiter"]; log [label="Security\nlogging"]; }
+  subgraph cluster_d { label="Detection pipeline"; style="rounded,filled"; fillcolor="#FFF2CC"; color="#BF9000"; fontcolor=black;
+    fs [label="Frame sampling\n(OpenCV)"]; fd [label="Face detection and\ncropping (MTCNN)"]; cl [label="EfficientNet\nclassifier"]; ag [label="Score\naggregation"];
+    {rank=same; fs; fd; cl; ag;} fs->fd->cl->ag; }
+  subgraph cluster_data { label="Data layer"; style="rounded,filled"; fillcolor="#E2EFDA"; color="#548235"; fontcolor=black;
+    tmp [label="Temporary video storage\n(outside web root,\ndeleted after processing)" shape=cylinder]; db [label="SQLite database\n(users, results, logs)" shape=cylinder]; }
+ }
+ {rank=same; auth; acl; upl; rate; log;}
+ {rank=same; tmp; db;}
+ user -> acl [lhead=cluster_a label=" requests (HTTPS)"];
+ acl -> user [ltail=cluster_a label=" result page (HTTPS)" style=dashed];
+ upl -> fs [ltail=cluster_a lhead=cluster_d label=" accepted video"];
+ ag -> db [label=" result"];
+ log -> db [label=" log events" style=dashed constraint=false];
+ rate -> tmp [label=" store video" ltail=cluster_a constraint=false style=dashed];
+ fs -> tmp [label=" read video" dir=back style=dashed];
+ auth -> acl -> upl -> rate -> log [style=invis];
+}

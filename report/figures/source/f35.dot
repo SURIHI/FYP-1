@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; dpi=300; nodesep=0.35; ranksep=0.3;
+ node [shape=box style="rounded,filled" fillcolor="#D9E2F3" color="#2F5496" fontname="DejaVu Sans" fontsize=10 width=2.6];
+ edge [color="#2F5496" penwidth=1.2 fontname="DejaVu Sans" fontsize=9];
+ s [label="Start" shape=ellipse fillcolor="#2F5496" fontcolor=white width=1.2];
+ login [label="User logs in"];
+ up [label="User uploads video" shape=parallelogram style=filled];
+ v [label="File type, content,\nsize and duration valid?" shape=diamond style=filled fillcolor="#FFF2CC" color="#BF9000" width=2.8 height=1.2];
+ rej [label="Reject file and\nshow error message"];
+ samp [label="Sample 8, 16 or 32 frames\n(uniform or random)"];
+ face [label="Detect and crop faces\n(MTCNN)"];
+ f [label="Face found?" shape=diamond style=filled fillcolor="#FFF2CC" color="#BF9000" width=2 height=0.9];
+ noface [label="Inform user that no face\nwas found; delete video"];
+ cls [label="Classify each face\n(EfficientNet)"];
+ agg [label="Average frame scores into\na video-level score"];
+ t [label="Score ≥ threshold\n(0.5)?" shape=diamond style=filled fillcolor="#FFF2CC" color="#BF9000" width=2 height=1];
+ fake [label="Label video FAKE" width=1.6]; real [label="Label video REAL" width=1.6];
+ save [label="Save result; delete video"];
+ show [label="Display verdict, confidence,\nframe scores and processing time" shape=parallelogram style=filled width=3.2];
+ e [label="End" shape=ellipse fillcolor="#2F5496" fontcolor=white width=1.2];
+ s->login->up->v; v->rej [label=" No"]; v->samp [label=" Yes"]; rej->e;
+ samp->face->f; f->noface [label=" No"]; f->cls [label=" Yes"]; noface->e;
+ cls->agg->t; t->fake [label=" Yes"]; t->real [label=" No"]; fake->save; real->save; save->show->e;
+ {rank=same; v; rej;} {rank=same; f; noface;}
+}

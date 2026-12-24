@@ -162,4 +162,4 @@ for u in ['Register','Log in','View results','View history','Upload video']: p.e
 for u in ['Log in','Manage users']: p.e(ad,UC[u],color='#000000',arrow=False)
 lx,ly=m(1.5,0.05)
 p.v('Legend: red dashed arrow = «threatens»; green arrow = «mitigates»; dark oval = misuse case; white oval = use case or security feature',lx,ly-12,10.5*S,24,'text;html=1;align=left;fontFamily=Arial;fontSize=11;')
-save(P,'/home/user/FYP1/figures/Chapter3_Figures.drawio'); print('saved',len(P))
+save(P,'Chapter3_Figures.drawio'); print('saved',len(P))

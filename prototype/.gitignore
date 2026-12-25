@@ -1,0 +1,16 @@
+# Never commit videos, face crops, model weights or user data (the repository is public,
+# and the dataset licences do not allow redistribution).
+data/
+datasets/
+faces/
+models/*
+!models/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.pt
+*.db
+.venv/
+venv/
+__pycache__/
+.pytest_cache/

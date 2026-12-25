@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check a video</h1>
+<p>Upload a video that shows a person's face. The system samples frames from it, finds the face in each one and estimates whether it was manipulated.</p>
+{% if not trained %}
+<p class="notice"><strong>No trained model is installed.</strong> The pipeline runs from end to end, but its scores mean nothing and no verdict is given.</p>
+{% endif %}
+<form id="upload">
+  <label for="file">Video file</label>
+  <input type="file" id="file" name="file" accept=".mp4,.mov,.avi" required>
+  <p class="hint">MP4, MOV or AVI, up to 100 MB.</p>
+  <button type="submit">Check video</button>
+  <p id="status" role="status"></p>
+</form>
+<script src="/static/upload.js"></script>
+{% endblock %}

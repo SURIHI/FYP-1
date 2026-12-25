@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Result: {{ r.filename }}{% endblock %}
+{% block content %}
+<p class="hint">{{ r.filename }}</p>
+{% if r.label %}
+<h1 class="{{ r.label|lower }}">{{ "Likely fake" if r.label == "FAKE" else "Likely real" }}</h1>
+{% set confidence = r.score if r.label == "FAKE" else 1 - r.score %}
+<p>Confidence: <strong>{{ "%.1f"|format(confidence * 100) }}%</strong>. This is the model's estimate, not proof.</p>
+{% else %}
+<h1>No verdict</h1>
+<p class="notice"><strong>No trained model was installed</strong> when this video was checked. The score below only shows that the pipeline runs.</p>
+{% endif %}
+<table>
+  <tr><th>Fake score (0 to 1)</th><td>{{ "%.3f"|format(r.score) }}</td></tr>
+  <tr><th>Frames with a face</th><td>{{ r.frame_scores|length }} of {{ r.frames_sampled }} sampled</td></tr>
+  <tr><th>Frame sampling</th><td>{{ "%.2f"|format(r.timings.sampling) }} s</td></tr>
+  <tr><th>Face detection</th><td>{{ "%.2f"|format(r.timings.faces) }} s</td></tr>
+  <tr><th>Classification</th><td>{{ "%.2f"|format(r.timings.classification) }} s</td></tr>
+  <tr><th>Total processing time</th><td>{{ "%.2f"|format(r.timings.total) }} s</td></tr>
+</table>
+<p><a href="/">Check another video</a></p>
+{% endblock %}
